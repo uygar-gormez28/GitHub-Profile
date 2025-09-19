@@ -1,51 +1,82 @@
 document.querySelector(".btn").addEventListener("click", async () => {
-  const userName = document.querySelector(".searchInput");
+  const userName = document.querySelector(".searchInput").value; // Doğru API URL'ini ve .value özelliğini kullanın
 
   const response = await fetch(`https://api.github.com/users/${userName}`);
 
-  const detailsContainer = document.querySelector(".details");
-
-  const data = await response.json();
+  const detailsContainer = document.querySelector(".details"); // userName boşsa istek gönderme
+  if (!userName) {
+    alert("Lütfen bir GitHub kullanıcı adı girin.");
+    return;
+  }
 
   if (response.ok) {
+    const data = await response.json();
     detailsContainer.style.display = "flex";
     document.querySelector("#results").innerHTML = `
-    
+    
 
-    <div class="profile">
-     
-    <div class="profile-image"> <img src="${data.avatar_url}"/></div>
+    <div class="profile">
+     
+    <div class="profile-image"> <img src="${data.avatar_url}"/></div>
 
-    <div class="profile-details"> 
-     <h2 class="name">${data.name || data.login}</h2> 
-     <p class="username">@${data.login}</p>
-     <p class="bio">${data.bio || "böyle bir hesap yok"}</p>
-     
-     <div class="stats">
-     
-       <div>
-       <div class=" stats-name"> Public repo sayısı</div>
-       <div class=" stats-value"> ${data.public.repos}</div>
-       </div>
+    <div class="profile-details"> 
+     <h2 class="name">${data.name || data.login}</h2> 
+     <p class="username">@${data.login}</p>
+     <p class="bio">${data.bio || "Bio bilgisi bulunmuyor."}</p>
+     
+     <div class="stats">
+     
+       <div>
+       <div class="stats-name">Public Repo</div>
+       <div class="stats-value"> ${data.public_repos}</div>
+       </div>
 
-       <div>
-       <div class=" stats-name"> takipçi repo sayısı</div>
-       <div class=" stats-value"> ${data.fallowers}</div>
-       </div>
+       <div>
+       <div class="stats-name">Takipçi</div>
+       <div class="stats-value"> ${data.followers}</div>
+       </div>
 
-       <div>
-       <div class=" stats-name"> takip edilen sayısı</div>
-       <div class=" stats-value"> ${data.fallowing}</div>
-       </div>
+       <div>
+       <div class="stats-name">Takip Edilen</div>
+       <div class="stats-value"> ${data.following}</div>
+       </div>
 
+     </div>
 
+     <div class="media">
 
+     <p> 
+     
+     <span class="media-value">${data.location || "Konum bilgisi yok"}</span>
 
-     </div>
-     
-     </div>
+     </p>
+        
+     <p>
+     <span class="media-value">${data.blog || "Blog bilgisi yok"}</span>
+     
+     
+     </p>
 
-    </div>
-    `;
+     <p>
+     <span class="media-value">${data.twitter_username || "Twitter bilgisi yok"}</span>
+     
+     
+     </p>
+
+     <p>
+     
+     <span class="media-value">${data.company || "Şirket bilgisi yok"}</span>
+     
+     </p>
+     
+     </div>
+     
+     </div>
+
+    </div>
+    `;
+  } else {
+    detailsContainer.style.display = "none";
+    alert("Kullanıcı bulunamadı.");
   }
 });
